@@ -1,0 +1,16 @@
+{
+  "name": "twentytwentyvision",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "prepare": "husky",
+    "fix:stonecutter-markers": "python3 scripts/fix-stonecutter-markers.py",
+    "check:stonecutter-markers": "python3 scripts/fix-stonecutter-markers.py --check",
+    "renovate": "bunx renovate --platform=local --dry-run=full"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "latest",
+    "@commitlint/config-conventional": "latest",
+    "husky": "latest"
+  }
+}

@@ -1,0 +1,20 @@
+[package]
+name = "lod-data"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+bitflags = "2.11.0"
+bon = "3.9.1"
+bytemuck = "1.25.0"
+crossbeam-utils = "0.8.21"
+fjall = "3.1.3"
+glam = "0.32.1"
+hashbrown = "0.17.0"
+kanal = "0.1.1"
+lod-mesher = { version = "0.1.0", path = "../lod-mesher" }
+papaya = "0.2.4"
+rayon = "1.11.0"
+smallvec = "1.15.1"
+thiserror = "2.0.18"
+tracing = "0.1.44"

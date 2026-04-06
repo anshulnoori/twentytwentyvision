@@ -1,0 +1,10 @@
+#!/bin/sh
+branch=$(git rev-parse --abbrev-ref HEAD)
+pattern='^(main|dev|feat|fix|perf|refactor|shader|rust|chore|docs|test)\/[a-z0-9-]+$'
+
+if ! echo "$branch" | grep -qE "$pattern"; then
+  echo "Branch name '$branch' does not follow naming convention."
+  echo "Expected: type/short-kebab-description"
+  echo "Example: feat/meshlet-clustering"
+  exit 1
+fi

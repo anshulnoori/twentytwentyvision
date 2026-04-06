@@ -1,0 +1,15 @@
+[package]
+name = "lod-ffi"
+version = "0.1.0"
+edition = "2024"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+lod-data = { version = "0.1.0", path = "../lod-data" }
+lod-renderer = { version = "0.1.0", path = "../lod-renderer" }
+mimalloc = "0.1.48"
+thiserror = "2.0.18"
+tracing = "0.1.44"
+tracy-client = "0.18.4"

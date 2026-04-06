@@ -1,0 +1,20 @@
+[package]
+name = "lod-renderer"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+ash = "0.38.0"
+bitflags = "2.11.0"
+bytemuck = "1.25.0"
+glam = "0.32.1"
+gpu-allocator = "0.28.0"
+hashbrown = "0.17.0"
+lod-data = { version = "0.1.0", path = "../lod-data" }
+smallvec = "1.15.1"
+thiserror = "2.0.18"
+tracing = "0.1.44"
+tracy-client = "0.18.4"
+
+[build-dependencies]
+shaderc = "0.10.1"

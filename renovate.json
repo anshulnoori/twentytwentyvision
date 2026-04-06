@@ -1,0 +1,59 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended",
+    ":rebaseStalePrs",
+    ":semanticCommits",
+    ":separateMajorReleases",
+    ":enableVulnerabilityAlerts"
+  ],
+  "onboarding": false,
+  "requireConfig": "optional",
+  "packageRules": [
+    {
+      "matchUpdateTypes": ["minor", "patch", "pin", "digest"],
+      "automerge": true
+    },
+    {
+      "matchManagers": ["gradle"],
+      "matchPackageNames": ["net.fabricmc:fabric-loader", "net.fabricmc.fabric-loom", "net.fabricmc.fabric-loom-remap"],
+      "groupName": "fabric"
+    },
+    {
+      "matchManagers": ["gradle"],
+      "matchPackageNames": ["dev.kikugie:stonecutter", "dev.kikugie:postprocess", "dev.kikugie.stonecutter", "dev.kikugie.postprocess.jsonlang"],
+      "groupName": "stonecutter"
+    },
+    {
+      "matchManagers": ["cargo"],
+      "groupName": "rust dependencies"
+    }
+  ],
+  "regexManagers": [
+    {
+      "fileMatch": ["(^|/)gradle\\.properties$"],
+      "matchStrings": ["deps\\.minecraft=(?<currentValue>.+)"],
+      "datasourceTemplate": "maven",
+      "depNameTemplate": "com.mojang:minecraft"
+    },
+    {
+      "fileMatch": ["(^|/)gradle\\.properties$"],
+      "matchStrings": ["deps\\.neoforge=(?<currentValue>.+)"],
+      "datasourceTemplate": "maven",
+      "depNameTemplate": "net.neoforged:neoforge"
+    }
+  ],
+  "gradle": {
+    "enabled": true
+  },
+  "cargo": {
+    "enabled": true
+  },
+  "bun": {
+    "enabled": true
+  },
+  "lockFileMaintenance": {
+    "enabled": true,
+    "automerge": true
+  }
+}

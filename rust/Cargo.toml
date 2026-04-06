@@ -1,0 +1,19 @@
+[workspace]
+members = [
+    "crates/lod-ffi",
+    "crates/lod-renderer",
+    "crates/lod-mesher",
+    "crates/lod-data",
+]
+resolver = "3"
+
+[workspace.package]
+edition = "2024"
+version = "0.1.0"
+license = "MIT"
+publish = false
+
+[profile.release]
+lto = "fat"
+codegen-units = 1
+panic = "abort"

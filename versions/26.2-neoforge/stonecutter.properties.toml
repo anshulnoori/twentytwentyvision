@@ -1,0 +1,6 @@
+[deps]
+minecraft = "26.1.1"
+neoforge = "26.1.1.10-beta"
+
+[publish]
+additionalVersions = ["26.1"]
